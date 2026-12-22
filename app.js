@@ -110,6 +110,14 @@
       btnFlip: 'Yatay Çevir',
       btnZoom: 'Yakınlaştır',
       btnGrid: 'Izgara',
+      ariaImportBackup: 'Yedek dosyası seç',
+      ariaImageFile: 'Görsel dosyası seç',
+      ariaImageUrl: 'Görsel bağlantısı',
+      ariaImageName: 'Görsel adı',
+      ariaNoteText: 'Sahne notu',
+      msgStorageFull: 'Kaydedilemedi: tarayıcı depolaması dolu veya kapalı. Yedek al ve büyük görselleri sil.',
+      msgSkipped: 'Geçersiz veya güvenli olmayan {n} kayıt atlandı.',
+      msgBadBackup: 'Geçersiz yedek dosyası: bu uygulamadan alınmış bir JSON yedeği seç. Mevcut veriler değişmedi.',
     },
     en: {
       btnCreate: 'Create New Reference',
@@ -179,6 +187,14 @@
       btnFlip: 'Flip',
       btnZoom: 'Zoom',
       btnGrid: 'Grid',
+      ariaImportBackup: 'Choose backup file',
+      ariaImageFile: 'Choose image files',
+      ariaImageUrl: 'Image link',
+      ariaImageName: 'Image name',
+      ariaNoteText: 'Scene note',
+      msgStorageFull: 'Could not save: browser storage is full or disabled. Export a backup and delete large images.',
+      msgSkipped: 'Skipped {n} invalid or unsafe record(s).',
+      msgBadBackup: 'Invalid backup file: choose a JSON backup exported by this app. Your data was not changed.',
     },
     ja: {
       btnCreate: '新しいリファレンスを追加',
@@ -248,6 +264,14 @@
       btnFlip: '左右反転',
       btnZoom: 'ズーム',
       btnGrid: 'グリッド',
+      ariaImportBackup: 'バックアップファイルを選択',
+      ariaImageFile: '画像ファイルを選択',
+      ariaImageUrl: '画像のリンク',
+      ariaImageName: '画像の名前',
+      ariaNoteText: 'シーンメモ',
+      msgStorageFull: '保存できません。ブラウザの保存領域が一杯か無効です。バックアップを書き出し、大きな画像を削除してください。',
+      msgSkipped: '無効または安全でない記録を{n}件スキップしました。',
+      msgBadBackup: 'バックアップファイルが無効です。このアプリで書き出したJSONを選んでください。データは変更されていません。',
     },
     ar: {
       btnCreate: 'إنشاء مرجع جديد',
@@ -317,6 +341,14 @@
       btnFlip: 'قلب أفقي',
       btnZoom: 'تكبير',
       btnGrid: 'شبكة',
+      ariaImportBackup: 'اختر ملف النسخة الاحتياطية',
+      ariaImageFile: 'اختر ملفات الصور',
+      ariaImageUrl: 'رابط الصورة',
+      ariaImageName: 'اسم الصورة',
+      ariaNoteText: 'ملاحظة المشهد',
+      msgStorageFull: 'تعذّر الحفظ: مساحة تخزين المتصفح ممتلئة أو معطّلة. خذ نسخة احتياطية واحذف الصور الكبيرة.',
+      msgSkipped: 'تم تخطي {n} من السجلات غير الصالحة أو غير الآمنة.',
+      msgBadBackup: 'ملف النسخة الاحتياطية غير صالح: اختر ملف JSON صدّره هذا التطبيق. لم تتغير بياناتك.',
     },
   };
 
@@ -535,6 +567,8 @@
   const toastContainer = document.getElementById('toastContainer');
 
   // Uygulama Durumu
+  let skippedOnLoad = 0;
+  let lastStorageErrorAt = 0;
   let references = loadReferences();
   let imageRefs = loadImageRefs();
   let channelStats = loadChannelStats();
@@ -588,6 +622,7 @@
     renderImagesGrid();
     renderChannelDashboard();
     initWorkshop();
+    if (skippedOnLoad > 0) showToast(t('msgSkipped').replace('{n}', skippedOnLoad), 8000);
   }
 
   function bindEvents() {
@@ -747,6 +782,11 @@
       }
     });
 
+    document.querySelectorAll('[data-i18n-aria]').forEach((el) => {
+      const key = el.getAttribute('data-i18n-aria');
+      if (dict[key]) el.setAttribute('aria-label', dict[key]);
+    });
+
     if (dict.searchPlaceholder) {
       searchInput.placeholder = dict.searchPlaceholder;
     }
@@ -762,7 +802,7 @@
   }
 
   function saveLanguage(lang) {
-    try { localStorage.setItem(LANG_STORAGE_KEY, lang); } catch {}
+    writeStorage(LANG_STORAGE_KEY, lang);
   }
 
   // =========================================================
@@ -795,33 +835,58 @@
     const reader = new FileReader();
     reader.onload = () => {
       try {
-        const data = JSON.parse(String(reader.result || '{}'));
-        if (Array.isArray(data.references)) {
-          references = data.references.map(normalizeReference);
-          saveReferences();
+        const backup = parseBackup(String(reader.result || ''));
+        let saved = true;
+        if (backup.references) {
+          references = backup.references;
+          saved = saveReferences() && saved;
         }
-        if (Array.isArray(data.imageRefs)) {
-          imageRefs = data.imageRefs;
-          saveImageRefs();
+        if (backup.imageRefs) {
+          imageRefs = backup.imageRefs;
+          saved = saveImageRefs() && saved;
         }
-        if (data.channelStats && typeof data.channelStats === 'object') {
-          channelStats = { ...getDefaultChannelStats(), ...data.channelStats };
-          saveChannelStats();
+        if (backup.channelStats) {
+          channelStats = backup.channelStats;
+          saved = saveChannelStats() && saved;
         }
-        if (typeof data.challengesCompletedCount === 'number') {
-          challengesCompletedCount = data.challengesCompletedCount;
-          saveChallengesDoneCount(challengesCompletedCount);
+        if (backup.challengesCompletedCount !== null) {
+          challengesCompletedCount = backup.challengesCompletedCount;
+          saved = saveChallengesDoneCount(challengesCompletedCount) && saved;
           challengeCompletedBadge.textContent = `${challengesCompletedCount} Görev Tamamlandı`;
         }
         renderAll();
         renderImagesGrid();
         renderChannelDashboard();
-        showToast('Yedek başarıyla geri yüklendi!');
+        if (saved) showToast('Yedek başarıyla geri yüklendi!');
+        if (backup.skipped > 0) showToast(t('msgSkipped').replace('{n}', backup.skipped), 8000);
       } catch {
-        showToast('Geçersiz yedek dosyası.');
+        showToast(t('msgBadBackup'), 8000);
       }
     };
     reader.readAsText(file);
+  }
+
+  // Dosyanın tamamı doğrulanır; hata varsa hiçbir veri değişmeden istisna atılır.
+  function parseBackup(text) {
+    const data = JSON.parse(text);
+    const given = (key) => isPlainObject(data) && data[key] !== undefined && data[key] !== null;
+    if (!['references', 'imageRefs', 'channelStats', 'challengesCompletedCount'].some(given)) throw new Error('Yedek alanı yok');
+    if (given('references') && !Array.isArray(data.references)) throw new Error('references dizi değil');
+    if (given('imageRefs') && !Array.isArray(data.imageRefs)) throw new Error('imageRefs dizi değil');
+    if (given('channelStats') && !isPlainObject(data.channelStats)) throw new Error('channelStats nesne değil');
+    const count = data.challengesCompletedCount;
+    if (given('challengesCompletedCount') && !(Number.isFinite(count) && count >= 0)) throw new Error('Görev sayısı geçersiz');
+
+    const refs = given('references') ? sanitizeReferences(data.references) : null;
+    const images = given('imageRefs') ? sanitizeImageRefs(data.imageRefs) : null;
+    const channel = given('channelStats') ? sanitizeChannelStats(data.channelStats) : null;
+    return {
+      references: refs && refs.items,
+      imageRefs: images && images.items,
+      channelStats: channel && channel.stats,
+      challengesCompletedCount: given('challengesCompletedCount') ? count : null,
+      skipped: (refs?.skipped || 0) + (images?.skipped || 0) + (channel?.skipped || 0),
+    };
   }
 
   // =========================================================
@@ -832,18 +897,17 @@
       const raw = localStorage.getItem(IMAGES_STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed : [];
+      if (!Array.isArray(parsed)) return [];
+      const { items, skipped } = sanitizeImageRefs(parsed);
+      skippedOnLoad += skipped;
+      return items;
     } catch {
       return [];
     }
   }
 
   function saveImageRefs() {
-    try {
-      localStorage.setItem(IMAGES_STORAGE_KEY, JSON.stringify(imageRefs));
-    } catch {
-      showToast('Görsel hafızası dolu olabilir; bazı eski görselleri temizlemeyi dene.');
-    }
+    return writeStorage(IMAGES_STORAGE_KEY, JSON.stringify(imageRefs));
   }
 
   function bindImageRefEvents() {
@@ -1121,7 +1185,10 @@
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return [];
       const parsed = JSON.parse(raw);
-      return Array.isArray(parsed) ? parsed.map(normalizeReference) : [];
+      if (!Array.isArray(parsed)) return [];
+      const { items, skipped } = sanitizeReferences(parsed);
+      skippedOnLoad += skipped;
+      return items;
     } catch {
       return [];
     }
@@ -1138,7 +1205,7 @@
   }
 
   function saveReferences() {
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(references)); } catch {}
+    return writeStorage(STORAGE_KEY, JSON.stringify(references));
   }
 
   function loadChannelStats() {
@@ -1146,7 +1213,10 @@
       const raw = localStorage.getItem(CHANNEL_STATS_KEY);
       if (!raw) return getDefaultChannelStats();
       const parsed = JSON.parse(raw);
-      return parsed && typeof parsed === 'object' ? { ...getDefaultChannelStats(), ...parsed } : getDefaultChannelStats();
+      if (!isPlainObject(parsed)) return getDefaultChannelStats();
+      const { stats, skipped } = sanitizeChannelStats(parsed);
+      skippedOnLoad += skipped;
+      return stats;
     } catch {
       return getDefaultChannelStats();
     }
@@ -1171,7 +1241,7 @@
   }
 
   function saveChannelStats() {
-    try { localStorage.setItem(CHANNEL_STATS_KEY, JSON.stringify(channelStats)); } catch {}
+    return writeStorage(CHANNEL_STATS_KEY, JSON.stringify(channelStats));
   }
 
   function loadChallengesDoneCount() {
@@ -1182,7 +1252,70 @@
   }
 
   function saveChallengesDoneCount(val) {
-    try { localStorage.setItem(CHALLENGES_DONE_KEY, String(val)); } catch {}
+    return writeStorage(CHALLENGES_DONE_KEY, String(val));
+  }
+
+  function writeStorage(key, value) {
+    try {
+      localStorage.setItem(key, value);
+      return true;
+    } catch {
+      notifyStorageError();
+      return false;
+    }
+  }
+
+  // Art arda kayıt hatalarında tek bildirim gösterilir.
+  function notifyStorageError() {
+    if (Date.now() - lastStorageErrorAt < 10000) return;
+    lastStorageErrorAt = Date.now();
+    showToast(t('msgStorageFull'), 8000);
+  }
+
+  function t(key) {
+    return (I18N[currentLang] || I18N.tr)[key] || I18N.tr[key];
+  }
+
+  // =========================================================
+  // DIŞARIDAN GELEN VERİNİN DOĞRULANMASI (yedek + localStorage)
+  // =========================================================
+  function isPlainObject(value) {
+    return value !== null && typeof value === 'object' && !Array.isArray(value);
+  }
+
+  function safeHttpUrl(value) {
+    return typeof value === 'string' && isValidHttpUrl(value) ? value : '';
+  }
+
+  function sanitizeReferences(list) {
+    let skipped = 0;
+    const items = [];
+    list.forEach((raw) => {
+      if (!isPlainObject(raw) || !safeHttpUrl(raw.url)) { skipped += 1; return; }
+      const item = normalizeReference(raw);
+      item.name = String(item.name ?? '');
+      const notes = item.notes.filter((n) => isPlainObject(n) && Number.isFinite(n.seconds) && typeof n.text === 'string');
+      skipped += item.notes.length - notes.length;
+      item.notes = notes;
+      items.push(item);
+    });
+    return { items, skipped };
+  }
+
+  function sanitizeImageRefs(list) {
+    const items = list.filter((img) => isPlainObject(img) && typeof img.src === 'string'
+      && (img.src.startsWith('data:image/') || isValidHttpUrl(img.src)));
+    return { items, skipped: list.length - items.length };
+  }
+
+  function sanitizeChannelStats(raw) {
+    const stats = { ...getDefaultChannelStats(), ...raw };
+    const cleanVideo = (v) => ({ ...v, url: safeHttpUrl(v.url), thumbnail: safeHttpUrl(v.thumbnail) });
+    stats.avatarUrl = safeHttpUrl(stats.avatarUrl);
+    stats.latestVideo = isPlainObject(stats.latestVideo) ? cleanVideo(stats.latestVideo) : getDefaultChannelStats().latestVideo;
+    const videos = Array.isArray(stats.recentVideos) ? stats.recentVideos : [];
+    stats.recentVideos = videos.filter(isPlainObject).map(cleanVideo);
+    return { stats, skipped: videos.length - stats.recentVideos.length };
   }
 
   function parseVideoSource(rawUrl) {
@@ -2449,13 +2582,13 @@
     }, 260);
   }
 
-  function showToast(msg) {
+  function showToast(msg, duration = 2800) {
     const t = document.createElement('div');
     t.className = 'toast';
     t.innerHTML = '<span class="toast-dot"></span><span></span>';
     t.querySelector('span:last-child').textContent = msg;
     toastContainer.appendChild(t);
-    setTimeout(() => { t.classList.add('toast-out'); t.addEventListener('animationend', () => t.remove(), { once: true }); }, 2800);
+    setTimeout(() => { t.classList.add('toast-out'); t.addEventListener('animationend', () => t.remove(), { once: true }); }, duration);
   }
 
   function generateId() {
