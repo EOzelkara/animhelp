@@ -1,0 +1,1118 @@
+<!DOCTYPE html>
+<html lang="tr" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <title>ANIM REFERANCE</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Arka plan dekoratif ışık efektleri -->
+  <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
+  <div class="bg-glow bg-glow-2" aria-hidden="true"></div>
+
+  <!-- Üst Başlık ve Sekme Navigasyonu -->
+  <header class="top-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button
+          id="btnOpenAddModal"
+          class="btn-create"
+          type="button"
+          aria-label="Yeni Bir Yardım Oluştur"
+        >
+          <span class="btn-create-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+          </span>
+          <span data-i18n="btnCreate">Yeni Bir Yardım Oluştur</span>
+        </button>
+
+        <button
+          id="btnRandomPractice"
+          class="btn-random-practice"
+          type="button"
+        >
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <polyline points="16 3 21 3 21 8"></polyline>
+            <line x1="4" y1="20" x2="21" y2="3"></line>
+            <polyline points="21 16 21 21 16 21"></polyline>
+            <line x1="15" y1="15" x2="21" y2="21"></line>
+            <line x1="4" y1="4" x2="9" y2="9"></line>
+          </svg>
+          <span data-i18n="btnRandom">Rastgele İlham / Pratik Seç</span>
+        </button>
+
+        <div class="brand">
+          <div class="brand-logo" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect>
+              <line x1="7" y1="2" x2="7" y2="22"></line>
+              <line x1="17" y1="2" x2="17" y2="22"></line>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <line x1="2" y1="7" x2="7" y2="7"></line>
+              <line x1="2" y1="17" x2="7" y2="17"></line>
+              <line x1="17" y1="17" x2="22" y2="17"></line>
+              <line x1="17" y1="7" x2="22" y2="7"></line>
+            </svg>
+          </div>
+          <div class="brand-text">
+            <h1>ANIM REFERANCE</h1>
+            <p data-i18n="brandSubtitle">Kare kare ilham, sahne analizi ve gelişim arşivin</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Sağ Üst: Dil Seçici, Yedekleme, Seviye & Sayaç -->
+      <div class="header-stats" aria-live="polite">
+        <div class="lang-switcher" title="Dil / Language">
+          <select id="languageSelect" aria-label="Dil Seçimi">
+            <option value="tr">TR · Türkçe</option>
+            <option value="en">EN · English</option>
+            <option value="ja">JA · 日本語</option>
+            <option value="ar">AR · العربية</option>
+          </select>
+        </div>
+
+        <button id="btnExportBackup" class="btn-backup-pill" type="button" title="Tüm referanslarını JSON olarak indir">
+          <span data-i18n="btnBackup">Yedekle</span>
+        </button>
+
+        <input id="importBackupInput" type="file" accept="application/json" hidden />
+        <button id="btnImportBackup" class="btn-backup-pill" type="button" title="JSON yedek dosyasından geri yükle">
+          <span data-i18n="btnRestore">Geri Yükle</span>
+        </button>
+
+        <div class="level-progress-widget">
+          <div class="level-widget-top">
+            <span id="animatorLevelBadge" class="level-badge">Sv. 1 · Çırak</span>
+            <span id="practiceCountLabel" class="level-practice-text">0 / 0 Pratik</span>
+          </div>
+          <div class="level-bar-track">
+            <div id="levelProgressFill" class="level-bar-fill" style="width: 0%;"></div>
+          </div>
+        </div>
+
+        <span class="stat-pill">
+          <span class="stat-dot"></span>
+          <span id="totalCountLabel">0 Referans</span>
+        </span>
+      </div>
+    </div>
+
+    <!-- 4 Ana Sekme Menüsü -->
+    <div class="main-tabs-bar">
+      <nav class="main-tabs" role="tablist" aria-label="Ana Bölümler">
+        <button
+          id="tabLibraryBtn"
+          class="main-tab-btn active"
+          data-tab="library"
+          role="tab"
+          aria-selected="true"
+          aria-controls="librarySection"
+          type="button"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+          <span data-i18n="tabLibrary">Animasyon Kütüphanem</span>
+        </button>
+
+        <button
+          id="tabImagesBtn"
+          class="main-tab-btn"
+          data-tab="images"
+          role="tab"
+          aria-selected="false"
+          aria-controls="imagesSection"
+          type="button"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+            <circle cx="8.5" cy="8.5" r="1.5"></circle>
+            <polyline points="21 15 16 10 5 21"></polyline>
+          </svg>
+          <span data-i18n="tabImages">Görsel Referanslar</span>
+        </button>
+
+        <button
+          id="tabStatsBtn"
+          class="main-tab-btn"
+          data-tab="stats"
+          role="tab"
+          aria-selected="false"
+          aria-controls="statsSection"
+          type="button"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+          <span data-i18n="tabStats">Kanal İstatistiklerim</span>
+        </button>
+
+        <button
+          id="tabWorkshopBtn"
+          class="main-tab-btn"
+          data-tab="workshop"
+          role="tab"
+          aria-selected="false"
+          aria-controls="workshopSection"
+          type="button"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span data-i18n="tabWorkshop">Animatör Atölyesi</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Ana İçerik -->
+  <main class="main-container">
+    <!-- SEKME 1: ANİMASYON KÜTÜPHANEM -->
+    <section id="librarySection" class="tab-panel active" role="tabpanel" aria-labelledby="tabLibraryBtn">
+      <section class="controls-bar" aria-label="Filtreleme ve Arama">
+        <div class="filter-group" role="tablist" aria-label="Kategori Filtreleri">
+          <button class="filter-btn active" data-category="Tümü" role="tab" aria-selected="true" type="button">
+            <span data-i18n="catAll">Tümü</span> <span class="filter-count" data-count="Tümü">0</span>
+          </button>
+          <button class="filter-btn" data-category="Dövüş" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catFight">Dövüş</span> <span class="filter-count" data-count="Dövüş">0</span>
+          </button>
+          <button class="filter-btn" data-category="Efekt" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catEffect">Efekt</span> <span class="filter-count" data-count="Efekt">0</span>
+          </button>
+          <button class="filter-btn" data-category="Sıradan" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catCasual">Sıradan</span> <span class="filter-count" data-count="Sıradan">0</span>
+          </button>
+          <button class="filter-btn" data-category="Diğer" role="tab" aria-selected="false" type="button">
+            <span data-i18n="catOther">Diğer</span> <span class="filter-count" data-count="Diğer">0</span>
+          </button>
+        </div>
+
+        <div class="search-wrapper">
+          <svg class="search-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input
+            id="searchInput"
+            type="search"
+            placeholder="Referans ismine göre ara..."
+            autocomplete="off"
+            aria-label="Referans ismine göre ara"
+          />
+          <button id="btnClearSearch" class="search-clear hidden" type="button" aria-label="Aramayı temizle">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- Prensip & Zorluk Alt Filtre Şeridi -->
+      <section class="sub-filters-bar" aria-label="Teknik ve Zorluk Filtreleri">
+        <div class="sub-filter-block">
+          <span class="sub-filter-label" data-i18n="labelPrinciples">Prensip &amp; Teknik:</span>
+          <div id="techniqueFilterGroup" class="chip-filter-group">
+            <button class="chip-filter-btn" data-technique="Anticipation" type="button">Anticipation</button>
+            <button class="chip-filter-btn" data-technique="Impact Frame" type="button">Impact Frame</button>
+            <button class="chip-filter-btn" data-technique="Smear Frame" type="button">Smear Frame</button>
+            <button class="chip-filter-btn" data-technique="Squash & Stretch" type="button">Squash &amp; Stretch</button>
+            <button class="chip-filter-btn" data-technique="Follow Through" type="button">Follow Through</button>
+            <button class="chip-filter-btn" data-technique="Arcs" type="button">Arcs</button>
+            <button class="chip-filter-btn" data-technique="Zamanlama" type="button">Zamanlama</button>
+          </div>
+        </div>
+
+        <div class="sub-filter-right">
+          <div class="sub-filter-block">
+            <span class="sub-filter-label" data-i18n="labelDifficulty">Zorluk:</span>
+            <div id="difficultyFilterGroup" class="chip-filter-group">
+              <button class="chip-filter-btn active" data-difficulty="Tümü" type="button" data-i18n="catAll">Tümü</button>
+              <button class="chip-filter-btn" data-difficulty="Başlangıç" type="button" data-i18n="diffBeginner">Başlangıç</button>
+              <button class="chip-filter-btn" data-difficulty="Orta" type="button" data-i18n="diffMedium">Orta</button>
+              <button class="chip-filter-btn" data-difficulty="İleri" type="button" data-i18n="diffHard">İleri</button>
+            </div>
+          </div>
+
+          <button id="btnResetFilters" class="btn-reset-filters hidden" type="button" data-i18n="btnResetFilters">
+            Filtreleri Temizle
+          </button>
+        </div>
+      </section>
+
+      <section id="videoGrid" class="video-grid" aria-label="Referans Videoları"></section>
+
+      <section id="emptyState" class="empty-state hidden" aria-live="polite">
+        <div class="empty-illustration" aria-hidden="true">
+          <svg width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="23 7 16 12 23 17 23 7"></polygon>
+            <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+          </svg>
+        </div>
+        <h2 id="emptyTitle">Henüz referans video eklenmemiş</h2>
+        <p id="emptyDescription">
+          Animasyon çalışmaların için ilham verici dövüş sahneleri, efektler veya günlük hareket referanslarını buraya ekleyebilirsin.
+        </p>
+        <button id="btnEmptyAdd" class="btn-secondary-accent" type="button" data-i18n="btnEmptyAdd">
+          İlk Referansını Ekle
+        </button>
+      </section>
+    </section>
+
+    <!-- SEKME 2: GÖRSEL REFERANSLAR (Farklı Alana Referans Görsel Aktarma) -->
+    <section id="imagesSection" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabImagesBtn">
+      <div class="images-upload-panel">
+        <div id="imageDropZone" class="image-drop-zone">
+          <input id="imageFileInput" type="file" accept="image/*" multiple hidden />
+          <div class="drop-zone-icon" aria-hidden="true">
+            <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+          </div>
+          <div class="drop-zone-text">
+            <h2 data-i18n="imgDropTitle">Referans Görsellerini Buraya Aktar</h2>
+            <p data-i18n="imgDropDesc">Bilgisayarından görsel sürükleyip bırak veya dosya seçerek poz / karakter / sahne panona ekle.</p>
+          </div>
+          <button id="btnSelectImageFiles" class="btn-primary" type="button" data-i18n="btnSelectImages">
+            Görsel Seç &amp; Aktar
+          </button>
+        </div>
+
+        <form id="imageUrlForm" class="image-url-form" novalidate>
+          <input
+            id="imageUrlInput"
+            type="url"
+            placeholder="Veya görsel bağlantısı yapıştır (https://...)"
+            autocomplete="off"
+          />
+          <input
+            id="imageNameInput"
+            type="text"
+            placeholder="Görsel adı (Örn: Dinamik Poz)"
+            maxlength="80"
+            autocomplete="off"
+          />
+          <select id="imageCategorySelect" aria-label="Görsel Kategorisi">
+            <option value="Poz">Poz</option>
+            <option value="Karakter">Karakter</option>
+            <option value="Efekt">Efekt</option>
+            <option value="Sahne">Sahne</option>
+            <option value="Diğer">Diğer</option>
+          </select>
+          <button class="btn-primary" type="submit" data-i18n="btnAddImageUrl">Görsel Ekle</button>
+        </form>
+      </div>
+
+      <div class="images-filter-bar">
+        <div id="imageFilterGroup" class="chip-filter-group">
+          <button class="chip-filter-btn active" data-imgcat="Tümü" type="button" data-i18n="catAll">Tümü</button>
+          <button class="chip-filter-btn" data-imgcat="Poz" type="button">Poz</button>
+          <button class="chip-filter-btn" data-imgcat="Karakter" type="button">Karakter</button>
+          <button class="chip-filter-btn" data-imgcat="Efekt" type="button">Efekt</button>
+          <button class="chip-filter-btn" data-imgcat="Sahne" type="button">Sahne</button>
+          <button class="chip-filter-btn" data-imgcat="Diğer" type="button">Diğer</button>
+        </div>
+        <span id="imagesCountLabel" class="muted-pill">0 Görsel</span>
+      </div>
+
+      <section id="imagesGrid" class="images-grid" aria-label="Görsel Referans Panosu"></section>
+
+      <section id="imagesEmptyState" class="empty-state hidden">
+        <h2 data-i18n="imgEmptyTitle">Henüz referans görsel aktarılmadı</h2>
+        <p data-i18n="imgEmptyDesc">Yukarıdaki alandan bilgisayarındaki görselleri veya web bağlantılarını buraya aktarabilirsin.</p>
+      </section>
+    </section>
+
+    <!-- SEKME 3: KANAL İSTATİSTİKLERİM -->
+    <section id="statsSection" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabStatsBtn">
+      <div class="stats-toolbar">
+        <div class="channel-identity-card">
+          <div class="channel-avatar-wrap">
+            <img id="channelAvatarImg" class="channel-avatar-img hidden" alt="Kanal profil fotoğrafı" />
+            <div id="channelAvatarFallback" class="channel-avatar-fallback" aria-hidden="true">EO</div>
+          </div>
+          <div class="channel-identity-info">
+            <div class="channel-name-row">
+              <h2 id="channelTitleDisplay">Efe</h2>
+              <a
+                class="channel-handle-link"
+                href="https://www.youtube.com/@efeozelkara8051"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                @efeozelkara8051
+              </a>
+              <span id="statsDataSourceBadge" class="data-source-badge">Önbellek / Bekleniyor</span>
+            </div>
+            <p id="channelUpdatedLabel" class="channel-updated-text">
+              API anahtarı gerekmeden YouTube RSS ve kanal sayfasından otomatik veri çekilir.
+            </p>
+          </div>
+        </div>
+
+        <div class="stats-actions-box">
+          <button id="btnRefreshStats" class="btn-api-refresh" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="23 4 23 10 17 10"></polyline>
+              <polyline points="1 20 1 14 7 14"></polyline>
+              <path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"></path>
+            </svg>
+            <span id="btnRefreshLabel" data-i18n="btnRefreshStats">Verileri Yenile</span>
+          </button>
+
+          <button id="btnOpenManualStats" class="btn-manual-stats" type="button">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"></path>
+              <path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"></path>
+            </svg>
+            <span data-i18n="btnManualEdit">Manuel Düzenle</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="kpi-grid kpi-grid-four">
+        <article class="kpi-card">
+          <div class="kpi-icon kpi-icon-subs" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+              <circle cx="9" cy="7" r="4"></circle>
+              <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+              <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+            </svg>
+          </div>
+          <div class="kpi-content">
+            <span class="kpi-label" data-i18n="kpiSubs">Güncel Abone</span>
+            <strong id="kpiSubscribers" class="kpi-value">—</strong>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-icon kpi-icon-views" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+              <circle cx="12" cy="12" r="3"></circle>
+            </svg>
+          </div>
+          <div class="kpi-content">
+            <span class="kpi-label" data-i18n="kpiViews15">Son 15 Video Toplam İzlenme</span>
+            <strong id="kpiTotalViews" class="kpi-value">—</strong>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-icon kpi-icon-avg" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
+            </svg>
+          </div>
+          <div class="kpi-content">
+            <span class="kpi-label" data-i18n="kpiAvgVideo">Ort. Video Başı İzlenme</span>
+            <strong id="kpiAvgPerVideo" class="kpi-value">—</strong>
+          </div>
+        </article>
+
+        <article class="kpi-card">
+          <div class="kpi-icon kpi-icon-videos" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <div class="kpi-content">
+            <span class="kpi-label" data-i18n="kpiTotalVideos">Toplam Video</span>
+            <strong id="kpiTotalVideos" class="kpi-value">—</strong>
+          </div>
+        </article>
+      </div>
+
+      <div class="analytics-grid">
+        <article class="analytics-card latest-video-card">
+          <div class="analytics-card-header">
+            <h3 data-i18n="latestPerfTitle">Son Video Performansı</h3>
+            <span id="latestVideoDate" class="muted-pill">—</span>
+          </div>
+
+          <div class="latest-video-body">
+            <div class="latest-thumb-wrap">
+              <img id="latestVideoThumb" class="latest-thumb hidden" alt="Son video kapağı" />
+              <div id="latestThumbFallback" class="latest-thumb-fallback">
+                <svg width="36" height="36" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="23 7 16 12 23 17 23 7"></polygon>
+                  <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+                </svg>
+                <span>Son Video Kapağı</span>
+              </div>
+            </div>
+
+            <div class="latest-video-info">
+              <h4 id="latestVideoTitle">Henüz video verisi çekilmedi</h4>
+              <div class="latest-metrics-row">
+                <div class="metric-box">
+                  <span class="metric-label" data-i18n="metricViews">İzlenme</span>
+                  <strong id="latestVideoViews" class="metric-value">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label" data-i18n="metricLikes">Beğeni</span>
+                  <strong id="latestVideoLikes" class="metric-value">—</strong>
+                </div>
+                <div class="metric-box">
+                  <span class="metric-label" data-i18n="metricEngagement">Etkileşim Oranı</span>
+                  <strong id="latestEngagementRate" class="metric-value">—</strong>
+                </div>
+              </div>
+              <div class="latest-video-actions">
+                <a id="latestVideoWatchLink" class="btn-latest-link hidden" href="#" target="_blank" rel="noopener noreferrer" data-i18n="btnWatchYt">
+                  YouTube'da Görüntüle
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <div id="recentVideosWrap" class="recent-videos-wrap hidden">
+            <div class="recent-videos-title" data-i18n="recentVideosTitle">Son Videolar Performans Listesi</div>
+            <div id="recentVideosList" class="recent-videos-list"></div>
+          </div>
+        </article>
+
+        <article class="analytics-card comparison-card">
+          <div class="analytics-card-header">
+            <h3 data-i18n="avgComparisonTitle">Ortalama Kıyaslama &amp; Başarı Analizi</h3>
+            <span id="overallPerfBadge" class="perf-status-badge neutral">Veri Bekleniyor</span>
+          </div>
+
+          <p id="comparisonSubtitle" class="comparison-subtitle">
+            Son videonun izlenme ve beğeni performansı kanalın son 10 videosunun ortalamasıyla karşılaştırılır.
+          </p>
+
+          <div class="benchmark-item">
+            <div class="benchmark-head">
+              <span class="benchmark-title" data-i18n="viewsPerfTitle">İzlenme Performansı</span>
+              <span id="viewsPerfBadge" class="perf-mini-badge neutral">—</span>
+            </div>
+            <div class="benchmark-numbers">
+              <span><span data-i18n="latestVideoShort">Son Video:</span> <strong id="cmpLatestViews">—</strong></span>
+              <span><span data-i18n="last10AvgShort">Son 10 Ort.:</span> <strong id="cmpAvgViews">—</strong></span>
+            </div>
+            <div class="benchmark-bar-track" aria-label="İzlenme performans çubuğu">
+              <div id="viewsBenchmarkFill" class="benchmark-bar-fill" style="width: 0%;"></div>
+              <div class="benchmark-avg-marker" title="Kanal Ortalaması (%100)"></div>
+            </div>
+          </div>
+
+          <div class="benchmark-item">
+            <div class="benchmark-head">
+              <span class="benchmark-title" data-i18n="likesPerfTitle">Beğeni Performansı</span>
+              <span id="likesPerfBadge" class="perf-mini-badge neutral">—</span>
+            </div>
+            <div class="benchmark-numbers">
+              <span><span data-i18n="latestVideoShort">Son Video:</span> <strong id="cmpLatestLikes">—</strong></span>
+              <span><span data-i18n="last10AvgShort">Son 10 Ort.:</span> <strong id="cmpAvgLikes">—</strong></span>
+            </div>
+            <div class="benchmark-bar-track" aria-label="Beğeni performans çubuğu">
+              <div id="likesBenchmarkFill" class="benchmark-bar-fill benchmark-bar-likes" style="width: 0%;"></div>
+              <div class="benchmark-avg-marker" title="Kanal Ortalaması (%100)"></div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- SEKME 4: ANİMATÖR ATÖLYESİ -->
+    <section id="workshopSection" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabWorkshopBtn">
+      <div class="workshop-grid">
+        <article class="workshop-card">
+          <div class="workshop-card-header">
+            <div class="workshop-icon" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polyline points="12 6 12 12 16 14"></polyline>
+              </svg>
+            </div>
+            <div>
+              <h2 data-i18n="fpsCalcTitle">FPS &amp; Kare Zamanlama Hesaplayıcı</h2>
+              <p data-i18n="fpsCalcDesc">Kare sayısını saniyeye veya saniyeyi kareye anında çevir</p>
+            </div>
+          </div>
+
+          <div class="fps-selector-row" role="group" aria-label="FPS Seçimi">
+            <button class="fps-pill active" data-fps="24" type="button">24 FPS</button>
+            <button class="fps-pill" data-fps="30" type="button">30 FPS</button>
+            <button class="fps-pill" data-fps="60" type="button">60 FPS</button>
+          </div>
+
+          <div class="calc-inputs-grid">
+            <div class="calc-field">
+              <label for="calcFramesInput" data-i18n="labelFrames">Kare Sayısı (Frame)</label>
+              <input id="calcFramesInput" type="number" min="0" step="1" value="24" />
+            </div>
+            <div class="calc-equals" aria-hidden="true">⇄</div>
+            <div class="calc-field">
+              <label for="calcSecondsInput" data-i18n="labelSeconds">Süre (Saniye)</label>
+              <input id="calcSecondsInput" type="number" min="0" step="0.01" value="1.00" />
+            </div>
+          </div>
+
+          <div class="calc-presets">
+            <button class="calc-preset-btn" data-frames="4" type="button">4 kr</button>
+            <button class="calc-preset-btn" data-frames="8" type="button">8 kr</button>
+            <button class="calc-preset-btn" data-frames="12" type="button">12 kr (0.5 sn)</button>
+            <button class="calc-preset-btn" data-frames="24" type="button">24 kr (1 sn)</button>
+            <button class="calc-preset-btn" data-frames="48" type="button">48 kr (2 sn)</button>
+          </div>
+
+          <div id="calcSummaryBox" class="calc-summary-box">
+            <strong>24 FPS</strong> hızında <strong>24 kare</strong> = <strong>1.00 saniye</strong>
+          </div>
+        </article>
+
+        <article class="workshop-card">
+          <div class="workshop-card-header">
+            <div class="workshop-icon workshop-icon-cyan" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 12h-4l-3 9L9 3l-3 9H2"></path>
+              </svg>
+            </div>
+            <div>
+              <h2 data-i18n="tapTempoTitle">Kombo Ritim Ölçer (Tap-Tempo)</h2>
+              <p data-i18n="tapTempoDesc">Aklındaki vuruş ritmini ölç ve kaç kare sürdüğünü gör</p>
+            </div>
+          </div>
+
+          <div class="tap-metrics-row">
+            <div class="tap-metric-box">
+              <span data-i18n="tapLast">Son Aralık</span>
+              <strong id="tapLastFrames">—</strong>
+            </div>
+            <div class="tap-metric-box">
+              <span data-i18n="tapAvg">Ortalama</span>
+              <strong id="tapAvgFrames">—</strong>
+            </div>
+            <div class="tap-metric-box">
+              <span data-i18n="tapCount">Vuruş Sayısı</span>
+              <strong id="tapTotalCount">0</strong>
+            </div>
+          </div>
+
+          <div class="tap-actions-row">
+            <button id="btnTapTempo" class="btn-tap-tempo" type="button">
+              <span data-i18n="btnTap">Ritim Vuruşu Yap</span>
+              <small data-i18n="btnTapHint">veya Boşluk (Space) tuşuna bas</small>
+            </button>
+            <button id="btnResetTap" class="btn-tap-reset" type="button" data-i18n="btnReset">Sıfırla</button>
+          </div>
+
+          <div id="tapHistoryChips" class="tap-history-chips" aria-live="polite">
+            <span class="tap-placeholder">Vuruş yapmaya başladığında aralıklar burada kare cinsinden görünür.</span>
+          </div>
+        </article>
+
+        <article class="workshop-card workshop-card-wide">
+          <div class="workshop-card-header">
+            <div class="workshop-icon workshop-icon-amber" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+              </svg>
+            </div>
+            <div>
+              <h2 data-i18n="challengeTitle">Günlük Animasyon Meydan Okuması</h2>
+              <p data-i18n="challengeDesc">Kısa ve odaklı pratik görevleriyle kas hafızanı güçlendir</p>
+            </div>
+            <span id="challengeCompletedBadge" class="challenge-score-badge">0 Görev Tamamlandı</span>
+          </div>
+
+          <div id="challengeCardBody" class="challenge-box">
+            <span id="challengeCategoryTag" class="challenge-tag">Zamanlama &amp; Ağırlık</span>
+            <p id="challengePromptText" class="challenge-text">
+              Sadece 16 karede ağır bir kılıç savuruşu ve geri tepme (recoil) çiz.
+            </p>
+          </div>
+
+          <div class="challenge-actions">
+            <button id="btnNewChallenge" class="btn-challenge-new" type="button" data-i18n="btnNewChallenge">
+              Yeni Meydan Okuma Üret
+            </button>
+            <button id="btnCompleteChallenge" class="btn-challenge-done" type="button" data-i18n="btnDoneChallenge">
+              ✓ Tamamladım
+            </button>
+          </div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Alt Bilgi (AnimatorEfe İmzası) -->
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span class="footer-brand">ANIM REFERANCE</span>
+      <span class="footer-sep">·</span>
+      <span id="designerCreditText" data-i18n="designedBy">AnimatorEfe tarafından tasarlanmıştır</span>
+    </div>
+  </footer>
+
+  <!-- Görsel İnceleme Lightbox Modalı -->
+  <div id="imageLightboxModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="lightboxImgTitle" hidden>
+    <div class="modal-card lightbox-modal-card">
+      <div class="player-header">
+        <div class="player-title-wrap">
+          <span id="lightboxImgCat" class="category-badge cat-efekt">Poz</span>
+          <h2 id="lightboxImgTitle">Görsel Başlığı</h2>
+        </div>
+        <div class="player-header-actions">
+          <button id="btnFlipLightboxImg" class="btn-studio-tool" type="button" aria-pressed="false" title="Görseli yatay çevir">
+            ⇄ <span data-i18n="btnFlip">Yatay Çevir</span>
+          </button>
+          <button id="btnZoomLightboxImg" class="btn-studio-tool" type="button" aria-pressed="false" title="Görseli yakınlaştır">
+            🔍 <span data-i18n="btnZoom">Yakınlaştır</span>
+          </button>
+          <button id="btnCloseLightbox" class="modal-close" type="button" aria-label="Pencereyi kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="lightbox-img-stage">
+        <img id="lightboxImgEl" alt="Referans görseli" />
+      </div>
+    </div>
+  </div>
+
+  <!-- Ekleme / Düzenleme Modalı -->
+  <div id="formModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="formModalTitle" hidden>
+    <div class="modal-card form-modal-card">
+      <div class="modal-header">
+        <h2 id="formModalTitle">Yeni Bir Yardım Oluştur</h2>
+        <button id="btnCloseFormModal" class="modal-close" type="button" aria-label="Pencereyi kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="referenceForm" class="modal-form" novalidate>
+        <input type="hidden" id="editItemId" value="" />
+
+        <div class="form-group">
+          <label for="videoUrlInput">Video URL</label>
+          <input
+            id="videoUrlInput"
+            type="url"
+            placeholder="https://www.youtube.com/watch?v=... veya .mp4 linki"
+            required
+            autocomplete="off"
+          />
+          <small class="form-hint">YouTube, YouTube Shorts veya doğrudan .mp4 video bağlantısı girebilirsin.</small>
+          <span id="urlError" class="form-error" role="alert"></span>
+        </div>
+
+        <div class="form-group">
+          <label for="videoNameInput">İsim</label>
+          <input
+            id="videoNameInput"
+            type="text"
+            placeholder="Örn: Ağır Kılıç Savurma Referansı"
+            maxlength="100"
+            required
+            autocomplete="off"
+          />
+          <span id="nameError" class="form-error" role="alert"></span>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="videoCategorySelect">Kategori</label>
+            <div class="select-wrapper">
+              <select id="videoCategorySelect" required>
+                <option value="Dövüş">Dövüş</option>
+                <option value="Efekt">Efekt</option>
+                <option value="Sıradan">Sıradan</option>
+                <option value="Diğer">Diğer</option>
+              </select>
+              <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="videoDifficultySelect">Zorluk Seviyesi</label>
+            <div class="select-wrapper">
+              <select id="videoDifficultySelect" required>
+                <option value="Başlangıç">Başlangıç</option>
+                <option value="Orta">Orta</option>
+                <option value="İleri">İleri</option>
+              </select>
+              <svg class="select-arrow" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <polyline points="6 9 12 15 18 9"></polyline>
+              </svg>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label>Animasyon Prensibi &amp; Teknik Etiketleri</label>
+          <div id="techniqueCheckboxGroup" class="technique-select-grid">
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Anticipation" /><span>Anticipation</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Impact Frame" /><span>Impact Frame</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Smear Frame" /><span>Smear Frame</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Squash & Stretch" /><span>Squash &amp; Stretch</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Follow Through" /><span>Follow Through</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Arcs" /><span>Arcs</span></label>
+            <label class="tech-option"><input type="checkbox" name="techniques" value="Zamanlama" /><span>Zamanlama</span></label>
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnCancelForm" class="btn-ghost" type="button" data-i18n="btnCancel">Vazgeç</button>
+          <button id="btnSubmitForm" class="btn-primary" type="submit">Ekle</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Manuel Kanal İstatistikleri Düzenleme Modalı -->
+  <div id="manualStatsModal" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="manualStatsTitle" hidden>
+    <div class="modal-card form-modal-card manual-stats-modal-card">
+      <div class="modal-header">
+        <h2 id="manualStatsTitle">Kanal Verilerini Manuel Düzenle</h2>
+        <button id="btnCloseManualStats" class="modal-close" type="button" aria-label="Pencereyi kapat">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+
+      <form id="manualStatsForm" class="modal-form" novalidate>
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="manualSubsInput">Güncel Abone Sayısı</label>
+            <input id="manualSubsInput" type="number" min="0" placeholder="Örn: 1250" required />
+          </div>
+          <div class="form-group">
+            <label for="manualTotalVideosInput">Toplam Video Sayısı</label>
+            <input id="manualTotalVideosInput" type="number" min="0" placeholder="Örn: 24" required />
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="manualTotalViewsInput">Son 15 Video Toplam İzlenme</label>
+            <input id="manualTotalViewsInput" type="number" min="0" placeholder="Örn: 48500" required />
+          </div>
+          <div class="form-group">
+            <label for="manualLatestDateInput">Son Video Tarihi</label>
+            <input id="manualLatestDateInput" type="date" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="manualLatestTitleInput">Son Video Başlığı</label>
+          <input id="manualLatestTitleInput" type="text" placeholder="Örn: Yeni Dövüş Animasyonu Çalışmam" required />
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="manualLatestViewsInput">Son Video İzlenme</label>
+            <input id="manualLatestViewsInput" type="number" min="0" placeholder="Örn: 3200" required />
+          </div>
+          <div class="form-group">
+            <label for="manualLatestLikesInput">Son Video Beğeni</label>
+            <input id="manualLatestLikesInput" type="number" min="0" placeholder="Örn: 280" required />
+          </div>
+        </div>
+
+        <div class="form-row-two">
+          <div class="form-group">
+            <label for="manualAvgViewsInput">Son 10 Video Ort. İzlenme</label>
+            <input id="manualAvgViewsInput" type="number" min="1" placeholder="Örn: 2400" required />
+          </div>
+          <div class="form-group">
+            <label for="manualAvgLikesInput">Son 10 Video Ort. Beğeni</label>
+            <input id="manualAvgLikesInput" type="number" min="1" placeholder="Örn: 190" required />
+          </div>
+        </div>
+
+        <div class="modal-actions">
+          <button id="btnCancelManualStats" class="btn-ghost" type="button" data-i18n="btnCancel">Vazgeç</button>
+          <button class="btn-primary" type="submit">Verileri Kaydet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site İçi Video Oynatıcı -->
+  <div id="playerModal" class="modal-overlay player-overlay" role="dialog" aria-modal="true" aria-labelledby="playerTitle" hidden>
+    <div class="modal-card player-modal-card">
+      <div class="player-header">
+        <div class="player-title-wrap">
+          <span id="playerCategoryBadge" class="category-badge">Kategori</span>
+          <span id="playerDifficultyBadge" class="difficulty-badge hidden">Zorluk</span>
+          <h2 id="playerTitle">Video Başlığı</h2>
+        </div>
+
+        <div class="player-header-actions">
+          <button id="btnToggleVideoFlip" class="btn-studio-tool" type="button" aria-pressed="false" title="Videoyu yatay çevir (Aynala)">
+            ⇄ <span data-i18n="btnFlip">Yatay Çevir</span>
+          </button>
+
+          <button id="btnToggleCompGrid" class="btn-studio-tool" type="button" aria-pressed="false" title="Kompozisyon ızgarası & merkez çizgisi">
+            ⊞ <span data-i18n="btnGrid">Izgara</span>
+          </button>
+
+          <button id="btnToggleDrawMode" class="btn-draw-mode" type="button" aria-pressed="false">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 19l7-7 3 3-7 7-3-3z"></path>
+              <path d="M18 13l-1.5-7.5L2 2l3.5 14.5L13 18l5-5z"></path>
+              <path d="M2 2l7.586 7.586"></path>
+            </svg>
+            <span data-i18n="btnDrawMode">Çizim Modu (Line of Action)</span>
+          </button>
+
+          <button id="btnClosePlayerModal" class="modal-close" type="button" aria-label="Oynatıcıyı kapat">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="player-workspace">
+        <div class="player-main-col">
+          <div id="playerStageWrapper" class="player-stage-wrapper">
+            <div id="playerContainer" class="player-stage"></div>
+            <div id="playerCompGrid" class="player-comp-grid hidden" aria-hidden="true">
+              <span class="grid-line grid-v1"></span>
+              <span class="grid-line grid-v2"></span>
+              <span class="grid-line grid-h1"></span>
+              <span class="grid-line grid-h2"></span>
+              <span class="grid-crosshair"></span>
+            </div>
+            <div id="playerClickShield" class="player-click-shield" aria-label="Videoyu oynat veya durdur"></div>
+            <canvas id="drawingCanvas" class="drawing-canvas hidden" aria-label="Poz ve hareket hattı çizim katmanı"></canvas>
+
+            <div id="playerCenterFeedback" class="player-center-feedback" aria-hidden="true">
+              <div class="center-feedback-ring"></div>
+              <div class="center-feedback-icon" id="centerFeedbackIcon"></div>
+            </div>
+
+            <div id="playerControls" class="player-controls" role="region" aria-label="Video kontrolleri">
+              <div id="progressTrack" class="progress-track" role="slider" aria-label="Video ilerleme çubuğu" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" tabindex="0">
+                <div class="progress-bg"></div>
+                <div id="progressAbRange" class="progress-ab-range hidden"></div>
+                <div id="progressFill" class="progress-fill"></div>
+                <div id="progressThumb" class="progress-thumb"></div>
+                <div id="progressTooltip" class="progress-tooltip">00:00</div>
+              </div>
+
+              <div class="controls-row">
+                <div class="controls-left">
+                  <button id="btnPlayPause" class="ctrl-btn ctrl-play-btn" type="button" aria-label="Oynat veya Durdur">
+                    <svg id="iconPlay" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <polygon points="6 3 20 12 6 21 6 3"></polygon>
+                    </svg>
+                    <svg id="iconPause" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                      <rect x="6" y="4" width="4" height="16" rx="1"></rect>
+                      <rect x="14" y="4" width="4" height="16" rx="1"></rect>
+                    </svg>
+                  </button>
+
+                  <div class="volume-control">
+                    <button id="btnMute" class="ctrl-btn" type="button" aria-label="Sesi Kapat / Aç">
+                      <svg id="iconVolHigh" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+                      </svg>
+                      <svg id="iconVolMuted" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                        <line x1="23" y1="9" x2="17" y2="15"></line>
+                        <line x1="17" y1="9" x2="23" y2="15"></line>
+                      </svg>
+                    </button>
+                    <div class="volume-slider-wrap">
+                      <input id="volumeSlider" class="volume-slider" type="range" min="0" max="100" value="100" aria-label="Ses seviyesi" />
+                    </div>
+                  </div>
+
+                  <div class="time-display">
+                    <span id="timeCurrent">00:00</span>
+                    <span class="time-sep">/</span>
+                    <span id="timeDuration">00:00</span>
+                  </div>
+                </div>
+
+                <div class="controls-right">
+                  <button id="btnLoop" class="ctrl-btn" type="button" aria-label="Döngü Modu" aria-pressed="false">
+                    <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="17 1 21 5 17 9"></polyline>
+                      <path d="M3 11V9a4 4 0 0 1 4-4h14"></path>
+                      <polyline points="7 23 3 19 7 15"></polyline>
+                      <path d="M21 13v2a4 4 0 0 1-4 4H3"></path>
+                    </svg>
+                  </button>
+
+                  <div class="settings-wrapper">
+                    <button id="btnSettings" class="ctrl-btn ctrl-settings-btn" type="button" aria-label="Oynatıcı Ayarları" aria-expanded="false">
+                      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+                      </svg>
+                    </button>
+
+                    <div id="settingsMenu" class="settings-menu" role="menu" aria-label="Oynatma Ayarları">
+                      <div class="settings-section-title">Oynatma Hızı</div>
+                      <div class="speed-options" id="speedOptions">
+                        <button class="speed-btn" data-speed="0.25" type="button">0.25x</button>
+                        <button class="speed-btn" data-speed="0.5" type="button">0.5x</button>
+                        <button class="speed-btn" data-speed="0.75" type="button">0.75x</button>
+                        <button class="speed-btn active" data-speed="1" type="button">1x</button>
+                        <button class="speed-btn" data-speed="1.25" type="button">1.25x</button>
+                        <button class="speed-btn" data-speed="1.5" type="button">1.5x</button>
+                        <button class="speed-btn" data-speed="2" type="button">2x</button>
+                      </div>
+                    </div>
+                  </div>
+
+                  <button id="btnFullscreen" class="ctrl-btn" type="button" aria-label="Tam Ekran">
+                    <svg id="iconExpand" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="15 3 21 3 21 9"></polyline>
+                      <polyline points="9 21 3 21 3 15"></polyline>
+                      <line x1="21" y1="3" x2="14" y2="10"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                    <svg id="iconCompress" class="hidden" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <polyline points="4 14 10 14 10 20"></polyline>
+                      <polyline points="20 10 14 10 14 4"></polyline>
+                      <line x1="14" y1="10" x2="21" y2="3"></line>
+                      <line x1="3" y1="21" x2="10" y2="14"></line>
+                    </svg>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="drawingToolbar" class="drawing-toolbar hidden" role="toolbar" aria-label="Çizim Araçları">
+            <div class="draw-colors-group">
+              <span class="tools-label">Kalem Rengi:</span>
+              <button class="draw-color-btn active" data-color="#ff2e63" style="--swatch:#ff2e63" type="button" aria-label="Neon Kırmızı"></button>
+              <button class="draw-color-btn" data-color="#00f5d4" style="--swatch:#00f5d4" type="button" aria-label="Camgöbeği"></button>
+              <button class="draw-color-btn" data-color="#ffe600" style="--swatch:#ffe600" type="button" aria-label="Sarı"></button>
+            </div>
+            <div class="draw-size-group">
+              <label for="drawWidthSlider" class="tools-label">Kalınlık:</label>
+              <input id="drawWidthSlider" type="range" min="2" max="10" value="4" />
+              <span id="drawWidthValue" class="draw-width-val">4px</span>
+            </div>
+            <button id="btnClearCanvas" class="btn-clear-canvas" type="button">Temizle</button>
+          </div>
+
+          <div class="animator-tools-bar">
+            <div class="slowmo-group">
+              <span class="tools-label">Hız:</span>
+              <div class="slowmo-buttons" role="group" aria-label="Ağır çekim hızı">
+                <button class="slowmo-btn" data-speed="0.25" type="button">0.25x</button>
+                <button class="slowmo-btn" data-speed="0.5" type="button">0.5x</button>
+                <button class="slowmo-btn" data-speed="0.75" type="button">0.75x</button>
+                <button class="slowmo-btn active" data-speed="1" type="button">1x</button>
+              </div>
+            </div>
+
+            <div class="frame-step-group" role="group" aria-label="Kare Adımlama">
+              <button id="btnFramePrev" class="frame-step-btn" type="button" title="1 Kare Geri (,)">‹ Kare (,)</button>
+              <button id="btnFrameNext" class="frame-step-btn" type="button" title="1 Kare İleri (.)">Kare › (.)</button>
+            </div>
+
+            <div class="ab-loop-group" aria-label="Sahne Tekrarı A-B Loop">
+              <span class="tools-label">A-B:</span>
+              <div class="ab-input-pair">
+                <label for="abStartInput" class="ab-tag">A</label>
+                <input id="abStartInput" type="text" placeholder="0:00" aria-label="Başlangıç Saniyesi (A)" />
+                <button id="btnSetAbStart" class="ab-capture-btn" type="button">Şu An</button>
+              </div>
+              <div class="ab-input-pair">
+                <label for="abEndInput" class="ab-tag">B</label>
+                <input id="abEndInput" type="text" placeholder="0:05" aria-label="Bitiş Saniyesi (B)" />
+                <button id="btnSetAbEnd" class="ab-capture-btn" type="button">Şu An</button>
+              </div>
+              <button id="btnToggleAbLoop" class="ab-toggle-btn" type="button" aria-pressed="false">A-B Döngü</button>
+              <button id="btnClearAbLoop" class="ab-clear-btn" type="button">Sıfırla</button>
+            </div>
+          </div>
+
+          <div id="playerNotice" class="player-notice hidden">
+            <span class="player-notice-text">
+              Video oynatıcıda açılmazsa veya site dışı oynatma kapalıysa yedek bağlantıyı kullanabilirsin.
+            </span>
+            <a id="playerExternalLink" class="player-external-btn" href="#" target="_blank" rel="noopener noreferrer">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                <polyline points="15 3 21 3 21 9"></polyline>
+                <line x1="10" y1="14" x2="21" y2="3"></line>
+              </svg>
+              <span>Videoyu YouTube'da Aç</span>
+            </a>
+          </div>
+        </div>
+
+        <aside class="notes-panel" aria-label="Sahne Analiz Notlarım">
+          <div class="player-principles-box">
+            <div class="player-principles-title">Kullanılan Prensip &amp; Teknikler</div>
+            <div id="playerPrinciplesGroup" class="player-principles-chips"></div>
+          </div>
+
+          <div class="notes-panel-header">
+            <div class="notes-panel-title-wrap">
+              <h3>Sahne Analiz Notlarım</h3>
+              <span id="notesCountBadge" class="notes-count-badge">0</span>
+            </div>
+            <span class="notes-panel-hint">Notlara tıklayınca video o saniyeye atlar</span>
+          </div>
+
+          <form id="noteForm" class="note-form" novalidate>
+            <div class="note-time-row">
+              <input id="noteTimeInput" type="text" placeholder="0:12" aria-label="Zaman damgası" autocomplete="off" />
+              <button id="btnCaptureNoteTime" class="btn-capture-time" type="button">Şu Anki Anı Al</button>
+            </div>
+            <div class="note-text-row">
+              <textarea id="noteTextInput" rows="2" placeholder="Örn: Darbe anında impact frame kullanılmış..." maxlength="240"></textarea>
+            </div>
+            <button id="btnAddNote" class="btn-add-note" type="submit">Not Ekle</button>
+          </form>
+
+          <div id="notesList" class="notes-list" aria-live="polite"></div>
+        </aside>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bildirim (Toast) Alanı -->
+  <div id="toastContainer" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
