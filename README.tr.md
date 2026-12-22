@@ -16,7 +16,7 @@
   <img src="https://img.shields.io/badge/HTML%20%2F%20CSS-no%20build-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML and CSS, no build step">
   <img src="https://img.shields.io/badge/data-stays%20in%20browser-purple?style=for-the-badge" alt="Data stays in the browser">
   <img src="https://img.shields.io/badge/interface-TR%20EN%20JA%20AR-blue?style=for-the-badge" alt="Interface languages: Turkish, English, Japanese, Arabic">
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="MIT License"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-all%20rights%20reserved-red?style=for-the-badge" alt="All rights reserved"></a>
 </p>
 
 <p align="center">
@@ -74,4 +74,4 @@ Efe tarafından yapıldı. Projenin ve belgelerin hazırlanmasında yapay zekâ 
 
 ## Lisans
 
-Bu proje [MIT Lisansı](LICENSE) ile yayınlanır.
+Tüm hakları saklıdır. Kodu burada okuyabilirsin, ancak yazılı izin olmadan kopyalayamaz, değiştiremez, dağıtamaz veya satamazsın. Ayrıntılar: [LICENSE](LICENSE).
