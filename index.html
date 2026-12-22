@@ -87,7 +87,7 @@
           <span data-i18n="btnBackup">Yedekle</span>
         </button>
 
-        <input id="importBackupInput" type="file" accept="application/json" hidden />
+        <input id="importBackupInput" data-i18n-aria="ariaImportBackup" aria-label="Yedek dosyası seç" type="file" accept="application/json" hidden />
         <button id="btnImportBackup" class="btn-backup-pill" type="button" title="JSON yedek dosyasından geri yükle">
           <span data-i18n="btnRestore">Geri Yükle</span>
         </button>
@@ -281,7 +281,7 @@
     <section id="imagesSection" class="tab-panel hidden" role="tabpanel" aria-labelledby="tabImagesBtn">
       <div class="images-upload-panel">
         <div id="imageDropZone" class="image-drop-zone">
-          <input id="imageFileInput" type="file" accept="image/*" multiple hidden />
+          <input id="imageFileInput" data-i18n-aria="ariaImageFile" aria-label="Görsel dosyası seç" type="file" accept="image/*" multiple hidden />
           <div class="drop-zone-icon" aria-hidden="true">
             <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
               <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
@@ -300,13 +300,13 @@
 
         <form id="imageUrlForm" class="image-url-form" novalidate>
           <input
-            id="imageUrlInput"
+            id="imageUrlInput" data-i18n-aria="ariaImageUrl" aria-label="Görsel bağlantısı"
             type="url"
             placeholder="Veya görsel bağlantısı yapıştır (https://...)"
             autocomplete="off"
           />
           <input
-            id="imageNameInput"
+            id="imageNameInput" data-i18n-aria="ariaImageName" aria-label="Görsel adı"
             type="text"
             placeholder="Görsel adı (Örn: Dinamik Poz)"
             maxlength="80"
@@ -1099,7 +1099,7 @@
               <button id="btnCaptureNoteTime" class="btn-capture-time" type="button">Şu Anki Anı Al</button>
             </div>
             <div class="note-text-row">
-              <textarea id="noteTextInput" rows="2" placeholder="Örn: Darbe anında impact frame kullanılmış..." maxlength="240"></textarea>
+              <textarea id="noteTextInput" data-i18n-aria="ariaNoteText" aria-label="Sahne notu" rows="2" placeholder="Örn: Darbe anında impact frame kullanılmış..." maxlength="240"></textarea>
             </div>
             <button id="btnAddNote" class="btn-add-note" type="submit">Not Ekle</button>
           </form>
