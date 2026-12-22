@@ -16,6 +16,7 @@
   <img src="https://img.shields.io/badge/HTML%20%2F%20CSS-no%20build-E34F26?style=for-the-badge&logo=html5&logoColor=white" alt="HTML and CSS, no build step">
   <img src="https://img.shields.io/badge/data-stays%20in%20browser-purple?style=for-the-badge" alt="Data stays in the browser">
   <img src="https://img.shields.io/badge/interface-TR%20EN%20JA%20AR-blue?style=for-the-badge" alt="Interface languages: Turkish, English, Japanese, Arabic">
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-green?style=for-the-badge" alt="MIT License"></a>
 </p>
 
 <p align="center">
@@ -87,7 +88,7 @@ docs/
 
 ## الترخيص
 
-لم يُحدَّد ترخيص بعد. يمكن قراءة الشيفرة، لكن جميع الحقوق محفوظة.
+منشور بموجب [ترخيص MIT](LICENSE).
 
 ---
 
